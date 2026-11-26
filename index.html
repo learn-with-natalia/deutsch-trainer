@@ -3,6 +3,85 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deutsch mit Natalia – Artikel- & Plural-Quiz (A1–C1)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FAF6F0;
+            color: #2C2724;
+        }
+        .serif-title {
+            font-family: 'Lora', Georgia, serif;
+        }
+        .article-btn-der {
+            background-color: #2C5E7A;
+            border: 1px solid #234B61;
+        }
+        .article-btn-der:hover { background-color: #234B61; }
+
+        .article-btn-die {
+            background-color: #A85244;
+            border: 1px solid #8C4236;
+        }
+        .article-btn-die:hover { background-color: #8C4236; }
+
+        .article-btn-das {
+            background-color: #3E5A47;
+            border: 1px solid #314738;
+        }
+        .article-btn-das:hover { background-color: #314738; }
+
+        .plural-btn {
+            background-color: #F4EFE6;
+            color: #2C2724;
+            border: 1px solid #DDD3C5;
+        }
+        .plural-btn:hover {
+            background-color: #EAE2D6;
+            border-color: #C7B9A5;
+        }
+        .cafe-card {
+            background: #FFFDF9;
+            border: 1px solid #E6DDD0;
+            box-shadow: 0 12px 32px -8px rgba(44, 39, 36, 0.08);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- Header -->
+    <header class="border-b border-[#E6DDD0] bg-[#FFFDF9]/90 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-[#3E5A47] flex items-center justify-center serif-title font-bold text-xl text-[#FFFDF9] shadow-sm">N</div>
+                <div>
+                    <div class="serif-title font-bold text-[#2C2724] text-lg leading-tight">Deutsch mit Natalia</div>
+                    <div class="text-xs text-[#6E655F] font-medium">Artikel- & Plural-Quiz im Café · A1–C1</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="bg-[#F4EFE6] border border-[#E6DDD0] px-4 py-1.5 rounded-full text-xs font-semibold text-[#3E5A47] flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-[#3E5A47]"></span>
+                    <span id="xp-counter">0 Punkte</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-3xl w-full mx-auto px-6 py-10 flex flex-col justify-center">
+
+        <!-- Niveau-Filter (A1 bis C1) -->
+        <div class="flex flex-wrap justify-center gap-2 mb-6" id="level-filters">
+            <button onclick="filterLevel('Alle', this)" class="level-btn bg-[#3E5A47]<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Deutsch mit Natalia – Artikel- & Plural-Trainer</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
