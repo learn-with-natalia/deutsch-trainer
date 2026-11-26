@@ -106,6 +106,7 @@
             </div>
 
             <div id="feedback-message" class="min-h-[2rem] font-semibold text-base transition-all duration-300"></div>
+            <div id="cafe-reward" class="min-h-[1.5rem] text-sm text-[#3E5A47] font-medium mt-1"></div>
             <div id="progress-label" class="text-xs text-[#8C7F75] mt-4">Wort 1 von 200</div>
         </div>
 
@@ -335,10 +336,18 @@
             { level: "C1", word: "Sinngehalt", article: "der", plural: "die Sinngehalte", category: "Sinn", translation: "meaning / semantic content" }
         ];
 
+        const cafeNotes = [
+            "Gut gemacht! Schon 5 Wörter geschafft. Zeit für einen kleinen Schluck Kaffee oder Tee?",
+            "Super! 5 Wörter richtig. Du machst das ganz entspannt – Schritt für Schritt.",
+            "Fein gemacht! Wieder 5 Wörter gemeistert. Nimm dir gern kurz Zeit zum Durchatmen."
+        ];
+
         let activeLevel = "Alle";
         let currentPool = [...allWords];
         let currentIdx = 0;
         let score = 0;
+        let solvedWordsCount = 0;
+        let noteIndex = 0;
 
         function filterLevel(lvl, clickedBtn) {
             activeLevel = lvl;
@@ -432,16 +441,26 @@
 
         function checkPlural(chosenPlural, correctPlural) {
             const msg = document.getElementById('feedback-message');
+            const reward = document.getElementById('cafe-reward');
 
             if (chosenPlural === correctPlural) {
                 msg.className = "min-h-[2rem] font-semibold text-base text-[#3E5A47]";
                 msg.innerText = 'Wunderbar! Plural stimmt: ' + correctPlural;
                 score += 10;
+                solvedWordsCount += 1;
                 document.getElementById('xp-counter').innerText = score + ' Punkte';
+
+                if (solvedWordsCount % 5 === 0) {
+                    reward.innerText = cafeNotes[noteIndex % cafeNotes.length];
+                    noteIndex += 1;
+                } else {
+                    reward.innerText = "";
+                }
+
                 setTimeout(function() {
                     currentIdx = (currentIdx + 1) % currentPool.length;
                     loadWord();
-                }, 1300);
+                }, 1400);
             } else {
                 msg.className = "min-h-[2rem] font-semibold text-base text-[#A85244]";
                 msg.innerText = 'Fast – richtig ist: ' + correctPlural;
