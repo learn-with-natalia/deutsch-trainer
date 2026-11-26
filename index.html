@@ -53,6 +53,463 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between">
 
+    <header class="border-b border-[#E6DDD0] bg-[#FFFDF9]/90 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-[#3E5A47] flex items-center justify-center serif-title font-bold text-xl text-[#FFFDF9] shadow-sm">N</div>
+                <div>
+                    <div class="serif-title font-bold text-[#2C2724] text-lg leading-tight">Deutsch mit Natalia</div>
+                    <div class="text-xs text-[#6E655F] font-medium">Artikel- & Plural-Quiz im Café · A1–C1</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="bg-[#F4EFE6] border border-[#E6DDD0] px-4 py-1.5 rounded-full text-xs font-semibold text-[#3E5A47] flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-[#3E5A47]"></span>
+                    <span id="xp-counter">0 Punkte</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-3xl w-full mx-auto px-6 py-10 flex flex-col justify-center">
+
+        <div class="flex flex-wrap justify-center gap-2 mb-6" id="level-filters">
+            <button onclick="filterLevel('Alle', this)" class="level-btn bg-[#3E5A47] text-white text-xs font-semibold px-4 py-2 rounded-xl transition shadow-sm">Alle (200 Wörter)</button>
+            <button onclick="filterLevel('A1', this)" class="level-btn bg-[#FFFDF9] text-[#5C534E] text-xs font-semibold px-3.5 py-2 rounded-xl border border-[#E6DDD0] hover:bg-[#F4EFE6] transition">A1</button>
+            <button onclick="filterLevel('A2', this)" class="level-btn bg-[#FFFDF9] text-[#5C534E] text-xs font-semibold px-3.5 py-2 rounded-xl border border-[#E6DDD0] hover:bg-[#F4EFE6] transition">A2</button>
+            <button onclick="filterLevel('B1', this)" class="level-btn bg-[#FFFDF9] text-[#5C534E] text-xs font-semibold px-3.5 py-2 rounded-xl border border-[#E6DDD0] hover:bg-[#F4EFE6] transition">B1</button>
+            <button onclick="filterLevel('B2', this)" class="level-btn bg-[#FFFDF9] text-[#5C534E] text-xs font-semibold px-3.5 py-2 rounded-xl border border-[#E6DDD0] hover:bg-[#F4EFE6] transition">B2</button>
+            <button onclick="filterLevel('C1', this)" class="level-btn bg-[#FFFDF9] text-[#5C534E] text-xs font-semibold px-3.5 py-2 rounded-xl border border-[#E6DDD0] hover:bg-[#F4EFE6] transition">C1</button>
+        </div>
+
+        <div class="cafe-card rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden">
+            <div class="flex items-center justify-center gap-2 mb-3">
+                <span id="level-badge" class="text-xs font-bold bg-[#F4EFE6] text-[#3E5A47] border border-[#DDD3C5] px-3 py-0.5 rounded-full">A1</span>
+                <span id="category-label" class="text-xs font-semibold text-[#8C7F75] uppercase tracking-wider">Kategorie</span>
+            </div>
+
+            <div id="word-target" class="serif-title text-4xl sm:text-5xl font-bold text-[#2C2724] tracking-tight mt-2 mb-2">Tisch</div>
+            <div id="word-translation" class="text-[#7A7068] text-sm font-normal mb-8 italic">table</div>
+
+            <div id="step-article">
+                <div class="text-xs font-semibold text-[#6E655F] mb-3">1. Welcher Artikel passt?</div>
+                <div class="grid grid-cols-3 gap-4 mb-6 max-w-md mx-auto">
+                    <button onclick="checkArticle('der')" class="article-btn-der py-3.5 rounded-2xl font-bold text-lg text-white transition-all transform active:scale-95 shadow-sm">der</button>
+                    <button onclick="checkArticle('die')" class="article-btn-die py-3.5 rounded-2xl font-bold text-lg text-white transition-all transform active:scale-95 shadow-sm">die</button>
+                    <button onclick="checkArticle('das')" class="article-btn-das py-3.5 rounded-2xl font-bold text-lg text-white transition-all transform active:scale-95 shadow-sm">das</button>
+                </div>
+            </div>
+
+            <div id="step-plural" class="hidden">
+                <div class="text-xs font-semibold text-[#3E5A47] mb-3">2. Wie lautet der Plural?</div>
+                <div id="plural-options" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 max-w-lg mx-auto"></div>
+            </div>
+
+            <div id="feedback-message" class="min-h-[2rem] font-semibold text-base transition-all duration-300"></div>
+            <div id="progress-label" class="text-xs text-[#8C7F75] mt-4">Wort 1 von 200</div>
+        </div>
+
+        <div class="mt-8 cafe-card rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                <h3 class="serif-title text-base font-bold text-[#2C2724] mb-1"><i class="fa-solid fa-mug-hot text-[#3E5A47] mr-2"></i> Entspannt weiterlernen</h3>
+                <p class="text-[#6E655F] text-xs">Systematisches DaF-Training, Aussprache & Bewerbungs-Coaching im eigenen Tempo.</p>
+            </div>
+            <span class="text-xs bg-[#F4EFE6] text-[#3E5A47] border border-[#DDD3C5] px-4 py-2 rounded-xl whitespace-nowrap font-semibold">Learn with Natalia</span>
+        </div>
+    </main>
+
+    <footer class="border-t border-[#E6DDD0] py-6 text-center text-xs text-[#8C7F75]">
+        &copy; Learn with Natalia – Alle Rechte vorbehalten.
+    </footer>
+
+    <script>
+        const allWords = [
+            // A1 (40)
+            { level: "A1", word: "Tisch", article: "der", plural: "die Tische", category: "Wohnen", translation: "table" },
+            { level: "A1", word: "Stuhl", article: "der", plural: "die Stühle", category: "Wohnen", translation: "chair" },
+            { level: "A1", word: "Lampe", article: "die", plural: "die Lampen", category: "Wohnen", translation: "lamp" },
+            { level: "A1", word: "Fenster", article: "das", plural: "die Fenster", category: "Wohnen", translation: "window" },
+            { level: "A1", word: "Tür", article: "die", plural: "die Türen", category: "Wohnen", translation: "door" },
+            { level: "A1", word: "Bett", article: "das", plural: "die Betten", category: "Wohnen", translation: "bed" },
+            { level: "A1", word: "Schrank", article: "der", plural: "die Schränke", category: "Wohnen", translation: "wardrobe / cabinet" },
+            { level: "A1", word: "Zimmer", article: "das", plural: "die Zimmer", category: "Wohnen", translation: "room" },
+            { level: "A1", word: "Küche", article: "die", plural: "die Küchen", category: "Wohnen", translation: "kitchen" },
+            { level: "A1", word: "Haus", article: "das", plural: "die Häuser", category: "Wohnen", translation: "house" },
+            { level: "A1", word: "Kaffee", article: "der", plural: "die Kaffees", category: "Essen & Trinken", translation: "coffee" },
+            { level: "A1", word: "Tee", article: "der", plural: "die Tees", category: "Essen & Trinken", translation: "tea" },
+            { level: "A1", word: "Apfel", article: "der", plural: "die Äpfel", category: "Essen & Trinken", translation: "apple" },
+            { level: "A1", word: "Brot", article: "das", plural: "die Brote", category: "Essen & Trinken", translation: "bread" },
+            { level: "A1", word: "Brötchen", article: "das", plural: "die Brötchen", category: "Essen & Trinken", translation: "bread roll" },
+            { level: "A1", word: "Kuchen", article: "der", plural: "die Kuchen", category: "Essen & Trinken", translation: "cake" },
+            { level: "A1", word: "Suppe", article: "die", plural: "die Suppen", category: "Essen & Trinken", translation: "soup" },
+            { level: "A1", word: "Ei", article: "das", plural: "die Eier", category: "Essen & Trinken", translation: "egg" },
+            { level: "A1", word: "Tasse", article: "die", plural: "die Tassen", category: "Essen & Trinken", translation: "cup" },
+            { level: "A1", word: "Glas", article: "das", plural: "die Gläser", category: "Essen & Trinken", translation: "glass" },
+            { level: "A1", word: "Frau", article: "die", plural: "die Frauen", category: "Menschen", translation: "woman" },
+            { level: "A1", word: "Mann", article: "der", plural: "die Männer", category: "Menschen", translation: "man" },
+            { level: "A1", word: "Kind", article: "das", plural: "die Kinder", category: "Menschen", translation: "child" },
+            { level: "A1", word: "Freund", article: "der", plural: "die Freunde", category: "Menschen", translation: "friend (male)" },
+            { level: "A1", word: "Freundin", article: "die", plural: "die Freundinnen", category: "Menschen", translation: "friend (female)" },
+            { level: "A1", word: "Name", article: "der", plural: "die Namen", category: "Menschen", translation: "name" },
+            { level: "A1", word: "Sprache", article: "die", plural: "die Sprachen", category: "Alltag", translation: "language" },
+            { level: "A1", word: "Wort", article: "das", plural: "die Wörter", category: "Alltag", translation: "word" },
+            { level: "A1", word: "Buch", article: "das", plural: "die Bücher", category: "Alltag", translation: "book" },
+            { level: "A1", word: "Stift", article: "der", plural: "die Stifte", category: "Alltag", translation: "pen" },
+            { level: "A1", word: "Tasche", article: "die", plural: "die Taschen", category: "Alltag", translation: "bag" },
+            { level: "A1", word: "Schlüssel", article: "der", plural: "die Schlüssel", category: "Alltag", translation: "key" },
+            { level: "A1", word: "Handy", article: "das", plural: "die Handys", category: "Alltag", translation: "mobile phone" },
+            { level: "A1", word: "Tag", article: "der", plural: "die Tage", category: "Zeit & Ort", translation: "day" },
+            { level: "A1", word: "Woche", article: "die", plural: "die Wochen", category: "Zeit & Ort", translation: "week" },
+            { level: "A1", word: "Jahr", article: "das", plural: "die Jahre", category: "Zeit & Ort", translation: "year" },
+            { level: "A1", word: "Stadt", article: "die", plural: "die Städte", category: "Zeit & Ort", translation: "city / town" },
+            { level: "A1", word: "Straße", article: "die", plural: "die Straßen", category: "Zeit & Ort", translation: "street" },
+            { level: "A1", word: "Zug", article: "der", plural: "die Züge", category: "Unterwegs", translation: "train" },
+            { level: "A1", word: "Auto", article: "das", plural: "die Autos", category: "Unterwegs", translation: "car" },
+
+            // A2 (40)
+            { level: "A2", word: "Garten", article: "der", plural: "die Gärten", category: "Natur & Haus", translation: "garden" },
+            { level: "A2", word: "Baum", article: "der", plural: "die Bäume", category: "Natur & Haus", translation: "tree" },
+            { level: "A2", word: "Blume", article: "die", plural: "die Blumen", category: "Natur & Haus", translation: "flower" },
+            { level: "A2", word: "Balkon", article: "der", plural: "die Balkone", category: "Natur & Haus", translation: "balcony" },
+            { level: "A2", word: "Sofa", article: "das", plural: "die Sofas", category: "Wohnen", translation: "sofa" },
+            { level: "A2", word: "Regal", article: "das", plural: "die Regale", category: "Wohnen", translation: "shelf" },
+            { level: "A2", word: "Spiegel", article: "der", plural: "die Spiegel", category: "Wohnen", translation: "mirror" },
+            { level: "A2", word: "Rechnung", article: "die", plural: "die Rechnungen", category: "Alltag", translation: "bill / invoice" },
+            { level: "A2", word: "Karte", article: "die", plural: "die Karten", category: "Alltag", translation: "card / map / menu" },
+            { level: "A2", word: "Nachricht", article: "die", plural: "die Nachrichten", category: "Kommunikation", translation: "message / news" },
+            { level: "A2", word: "Brief", article: "der", plural: "die Briefe", category: "Kommunikation", translation: "letter" },
+            { level: "A2", word: "Frage", article: "die", plural: "die Fragen", category: "Kommunikation", translation: "question" },
+            { level: "A2", word: "Antwort", article: "die", plural: "die Antworten", category: "Kommunikation", translation: "answer" },
+            { level: "A2", word: "Termin", article: "der", plural: "die Termine", category: "Arbeit & Alltag", translation: "appointment" },
+            { level: "A2", word: "Arbeit", article: "die", plural: "die Arbeiten", category: "Arbeit & Alltag", translation: "work" },
+            { level: "A2", word: "Beruf", article: "der", plural: "die Berufe", category: "Arbeit & Alltag", translation: "profession / job" },
+            { level: "A2", word: "Kollege", article: "der", plural: "die Kollegen", category: "Arbeit & Alltag", translation: "colleague (male)" },
+            { level: "A2", word: "Kollegin", article: "die", plural: "die Kolleginnen", category: "Arbeit & Alltag", translation: "colleague (female)" },
+            { level: "A2", word: "Büro", article: "das", plural: "die Büros", category: "Arbeit & Alltag", translation: "office" },
+            { level: "A2", word: "Pause", article: "die", plural: "die Pausen", category: "Arbeit & Alltag", translation: "break" },
+            { level: "A2", word: "Urlaub", article: "der", plural: "die Urlaube", category: "Reisen", translation: "vacation / holiday" },
+            { level: "A2", word: "Reise", article: "die", plural: "die Reisen", category: "Reisen", translation: "trip / journey" },
+            { level: "A2", word: "Bahnhof", article: "der", plural: "die Bahnhöfe", category: "Reisen", translation: "train station" },
+            { level: "A2", word: "Flughafen", article: "der", plural: "die Flughäfen", category: "Reisen", translation: "airport" },
+            { level: "A2", word: "Fahrkarte", article: "die", plural: "die Fahrkarten", category: "Reisen", translation: "ticket" },
+            { level: "A2", word: "Wetter", article: "das", plural: "die Wetter", category: "Natur", translation: "weather" },
+            { level: "A2", word: "Wolke", article: "die", plural: "die Wolken", category: "Natur", translation: "cloud" },
+            { level: "A2", word: "Regen", article: "der", plural: "die Regen", category: "Natur", translation: "rain" },
+            { level: "A2", word: "Berg", article: "der", plural: "die Berge", category: "Natur", translation: "mountain" },
+            { level: "A2", word: "Meer", article: "das", plural: "die Meere", category: "Natur", translation: "sea" },
+            { level: "A2", word: "Fluss", article: "der", plural: "die Flüsse", category: "Natur", translation: "river" },
+            { level: "A2", word: "See", article: "der", plural: "die Seen", category: "Natur", translation: "lake" },
+            { level: "A2", word: "Geschenk", article: "das", plural: "die Geschenke", category: "Feste & Begegnung", translation: "gift" },
+            { level: "A2", word: "Fest", article: "das", plural: "die Feste", category: "Feste & Begegnung", translation: "celebration / festival" },
+            { level: "A2", word: "Gast", article: "der", plural: "die Gäste", category: "Feste & Begegnung", translation: "guest" },
+            { level: "A2", word: "Idee", article: "die", plural: "die Ideen", category: "Denken", translation: "idea" },
+            { level: "A2", word: "Plan", article: "der", plural: "die Pläne", category: "Denken", translation: "plan" },
+            { level: "A2", word: "Wunsch", article: "der", plural: "die Wünsche", category: "Gefühle", translation: "wish" },
+            { level: "A2", word: "Glück", article: "das", plural: "die Glücke", category: "Gefühle", translation: "luck / happiness" },
+            { level: "A2", word: "Problem", article: "das", plural: "die Probleme", category: "Alltag", translation: "problem" },
+
+            // B1 (40)
+            { level: "B1", word: "Erfahrung", article: "die", plural: "die Erfahrungen", category: "Entwicklung", translation: "experience" },
+            { level: "B1", word: "Entscheidung", article: "die", plural: "die Entscheidungen", category: "Entscheidung", translation: "decision" },
+            { level: "B1", word: "Möglichkeit", article: "die", plural: "die Möglichkeiten", category: "Chancen", translation: "possibility / option" },
+            { level: "B1", word: "Aufgabe", article: "die", plural: "die Aufgaben", category: "Arbeit", translation: "task / assignment" },
+            { level: "B1", word: "Bewerbung", article: "die", plural: "die Bewerbungen", category: "Karriere", translation: "job application" },
+            { level: "B1", word: "Vorstellungsgespräch", article: "das", plural: "die Vorstellungsgespräche", category: "Karriere", translation: "job interview" },
+            { level: "B1", word: "Vertrag", article: "der", plural: "die Verträge", category: "Beruf & Recht", translation: "contract" },
+            { level: "B1", word: "Gehalt", article: "das", plural: "die Gehälter", category: "Beruf & Recht", translation: "salary" },
+            { level: "B1", word: "Abteilung", article: "die", plural: "die Abteilungen", category: "Beruf", translation: "department" },
+            { level: "B1", word: "Besprechung", article: "die", plural: "die Besprechungen", category: "Beruf", translation: "meeting" },
+            { level: "B1", word: "Beziehung", article: "die", plural: "die Beziehungen", category: "Miteinander", translation: "relationship" },
+            { level: "B1", word: "Gespräch", article: "das", plural: "die Gespräche", category: "Miteinander", translation: "conversation" },
+            { level: "B1", word: "Meinung", article: "die", plural: "die Meinungen", category: "Diskurs", translation: "opinion" },
+            { level: "B1", word: "Grund", article: "der", plural: "die Gründe", category: "Logik", translation: "reason" },
+            { level: "B1", word: "Folge", article: "die", plural: "die Folgen", category: "Logik", translation: "consequence" },
+            { level: "B1", word: "Lösung", article: "die", plural: "die Lösungen", category: "Problemlösung", translation: "solution" },
+            { level: "B1", word: "Regel", article: "die", plural: "die Regeln", category: "Struktur", translation: "rule" },
+            { level: "B1", word: "Ausnahme", article: "die", plural: "die Ausnahmen", category: "Struktur", translation: "exception" },
+            { level: "B1", word: "Gewohnheit", article: "die", plural: "die Gewohnheiten", category: "Alltag", translation: "habit" },
+            { level: "B1", word: "Erinnerung", article: "die", plural: "die Erinnerungen", category: "Innere Welt", translation: "memory" },
+            { level: "B1", word: "Stimmung", article: "die", plural: "die Stimmungen", category: "Innere Welt", translation: "mood / atmosphere" },
+            { level: "B1", word: "Sorge", article: "die", plural: "die Sorgen", category: "Innere Welt", translation: "worry / concern" },
+            { level: "B1", word: "Hoffnung", article: "die", plural: "die Hoffnungen", category: "Innere Welt", translation: "hope" },
+            { level: "B1", word: "Vertrauen", article: "das", plural: "die Vertrauen", category: "Miteinander", translation: "trust" },
+            { level: "B1", word: "Umwelt", article: "die", plural: "die Umwelten", category: "Gesellschaft", translation: "environment" },
+            { level: "B1", word: "Gesellschaft", article: "die", plural: "die Gesellschaften", category: "Gesellschaft", translation: "society" },
+            { level: "B1", word: "Kultur", article: "die", plural: "die Kulturen", category: "Gesellschaft", translation: "culture" },
+            { level: "B1", word: "Tradition", article: "die", plural: "die Traditionen", category: "Gesellschaft", translation: "tradition" },
+            { level: "B1", word: "Artikel", article: "der", plural: "die Artikel", category: "Sprache & Medien", translation: "article" },
+            { level: "B1", word: "Beitrag", article: "der", plural: "die Beiträge", category: "Sprache & Medien", translation: "contribution / post" },
+            { level: "B1", word: "Bericht", article: "der", plural: "die Berichte", category: "Sprache & Medien", translation: "report" },
+            { level: "B1", word: "Veranstaltung", article: "die", plural: "die Veranstaltungen", category: "Event", translation: "event" },
+            { level: "B1", word: "Einladung", article: "die", plural: "die Einladungen", category: "Event", translation: "invitation" },
+            { level: "B1", word: "Erfolg", article: "der", plural: "die Erfolge", category: "Ziel", translation: "success" },
+            { level: "B1", word: "Fehler", article: "der", plural: "die Fehler", category: "Lernen", translation: "mistake" },
+            { level: "B1", word: "Fortschritt", article: "der", plural: "die Fortschritte", category: "Lernen", translation: "progress" },
+            { level: "B1", word: "Übung", article: "die", plural: "die Übungen", category: "Lernen", translation: "exercise" },
+            { level: "B1", word: "Bedingung", article: "die", plural: "die Bedingungen", category: "Rahmen", translation: "condition" },
+            { level: "B1", word: "Anforderung", article: "die", plural: "die Anforderungen", category: "Rahmen", translation: "requirement" },
+            { level: "B1", word: "Richtung", article: "die", plural: "die Richtungen", category: "Orientierung", translation: "direction" },
+
+            // B2 (40)
+            { level: "B2", word: "Zusammenhang", article: "der", plural: "die Zusammenhänge", category: "Analyse", translation: "context / connection" },
+            { level: "B2", word: "Unterschied", article: "der", plural: "die Unterschiede", category: "Analyse", translation: "difference" },
+            { level: "B2", word: "Vergleich", article: "der", plural: "die Vergleiche", category: "Analyse", translation: "comparison" },
+            { level: "B2", word: "Vorteil", article: "der", plural: "die Vorteile", category: "Abwägung", translation: "advantage" },
+            { level: "B2", word: "Nachteil", article: "der", plural: "die Nachteile", category: "Abwägung", translation: "disadvantage" },
+            { level: "B2", word: "Auswirkung", article: "die", plural: "die Auswirkungen", category: "Wirkung", translation: "impact / effect" },
+            { level: "B2", word: "Ursache", article: "die", plural: "die Ursachen", category: "Wirkung", translation: "cause" },
+            { level: "B2", word: "Voraussetzung", article: "die", plural: "die Voraussetzungen", category: "Struktur", translation: "prerequisite" },
+            { level: "B2", word: "Maßnahme", article: "die", plural: "die Maßnahmen", category: "Handeln", translation: "measure / step" },
+            { level: "B2", word: "Verantwortung", article: "die", plural: "die Verantwortungen", category: "Ethik & Beruf", translation: "responsibility" },
+            { level: "B2", word: "Herausforderung", article: "die", plural: "die Herausforderungen", category: "Entwicklung", translation: "challenge" },
+            { level: "B2", word: "Entwicklung", article: "die", plural: "die Entwicklungen", category: "Entwicklung", translation: "development" },
+            { level: "B2", word: "Veränderung", article: "die", plural: "die Veränderungen", category: "Wandel", translation: "change" },
+            { level: "B2", word: "Wandel", article: "der", plural: "die Wandel", category: "Wandel", translation: "shift / transformation" },
+            { level: "B2", word: "Einfluss", article: "der", plural: "die Einflüsse", category: "Wirkung", translation: "influence" },
+            { level: "B2", word: "Standpunkt", article: "der", plural: "die Standpunkte", category: "Argumentation", translation: "standpoint" },
+            { level: "B2", word: "Argument", article: "das", plural: "die Argumente", category: "Argumentation", translation: "argument" },
+            { level: "B2", word: "Widerspruch", article: "der", plural: "die Widersprüche", category: "Argumentation", translation: "contradiction" },
+            { level: "B2", word: "Kompromiss", article: "der", plural: "die Kompromisse", category: "Konflikt & Lösung", translation: "compromise" },
+            { level: "B2", word: "Konflikt", article: "der", plural: "die Konflikte", category: "Konflikt & Lösung", translation: "conflict" },
+            { level: "B2", word: "Verständnis", article: "das", plural: "die Verständnisse", category: "Miteinander", translation: "understanding" },
+            { level: "B2", word: "Rücksicht", article: "die", plural: "die Rücksichten", category: "Miteinander", translation: "consideration" },
+            { level: "B2", word: "Anerkennung", article: "die", plural: "die Anerkennungen", category: "Wertschätzung", translation: "recognition / appreciation" },
+            { level: "B2", word: "Zweifel", article: "der", plural: "die Zweifel", category: "Innere Welt", translation: "doubt" },
+            { level: "B2", word: "Sehnsucht", article: "die", plural: "die Sehnsüchte", category: "Innere Welt", translation: "longing / yearning" },
+            { level: "B2", word: "Gelassenheit", article: "die", plural: "die Gelassenheiten", category: "Innere Welt", translation: "serenity / composure" },
+            { level: "B2", word: "Zufriedenheit", article: "die", plural: "die Zufriedenheiten", category: "Innere Welt", translation: "contentment" },
+            { level: "B2", word: "Gelegenheit", article: "die", plural: "die Gelegenheiten", category: "Alltag", translation: "opportunity / occasion" },
+            { level: "B2", word: "Aufwand", article: "der", plural: "die Aufwände", category: "Ressourcen", translation: "effort / expenditure" },
+            { level: "B2", word: "Nutzen", article: "der", plural: "die Nutzen", category: "Ressourcen", translation: "benefit / utility" },
+            { level: "B2", word: "Ziel", article: "das", plural: "die Ziele", category: "Strategie", translation: "goal / objective" },
+            { level: "B2", word: "Konzept", article: "das", plural: "die Konzepte", category: "Strategie", translation: "concept" },
+            { level: "B2", word: "Ergebnis", article: "das", plural: "die Ergebnisse", category: "Resultat", translation: "result" },
+            { level: "B2", word: "Verfahren", article: "das", plural: "die Verfahren", category: "Prozess", translation: "procedure / process" },
+            { level: "B2", word: "Ablauf", article: "der", plural: "die Abläufe", category: "Prozess", translation: "sequence / workflow" },
+            { level: "B2", word: "Qualität", article: "die", plural: "die Qualitäten", category: "Standard", translation: "quality" },
+            { level: "B2", word: "Sicherheit", article: "die", plural: "die Sicherheiten", category: "Schutz", translation: "security / safety" },
+            { level: "B2", word: "Freiheit", article: "die", plural: "die Freiheiten", category: "Werte", translation: "freedom" },
+            { level: "B2", word: "Gerechtigkeit", article: "die", plural: "die Gerechtigkeiten", category: "Werte", translation: "justice" },
+            { level: "B2", word: "Nachhaltigkeit", article: "die", plural: "die Nachhaltigkeiten", category: "Zukunft", translation: "sustainability" },
+
+            // C1 (40)
+            { level: "C1", word: "Nuance", article: "die", plural: "die Nuancen", category: "Sprache & Stil", translation: "nuance / subtle shade" },
+            { level: "C1", word: "Mehrdeutigkeit", article: "die", plural: "die Mehrdeutigkeiten", category: "Sprache & Stil", translation: "ambiguity" },
+            { level: "C1", word: "Bedeutung", article: "die", plural: "die Bedeutungen", category: "Sprache & Stil", translation: "meaning / significance" },
+            { level: "C1", word: "Ausdrucksweise", article: "die", plural: "die Ausdrucksweisen", category: "Sprache & Stil", translation: "manner of expression" },
+            { level: "C1", word: "Formulierung", article: "die", plural: "die Formulierungen", category: "Sprache & Stil", translation: "formulation / wording" },
+            { level: "C1", word: "Anliegen", article: "das", plural: "die Anliegen", category: "Kommunikation", translation: "concern / request" },
+            { level: "C1", word: "Zugang", article: "der", plural: "die Zugänge", category: "Zugang & Teilhabe", translation: "access / approach" },
+            { level: "C1", word: "Spielraum", article: "der", plural: "die Spielräume", category: "Freiheit & Gestaltung", translation: "leeway / room for maneuver" },
+            { level: "C1", word: "Haltung", article: "die", plural: "die Haltungen", category: "Innere Haltung", translation: "attitude / stance" },
+            { level: "C1", word: "Einsicht", article: "die", plural: "die Einsichten", category: "Erkenntnis", translation: "insight" },
+            { level: "C1", word: "Erkenntnis", article: "die", plural: "die Erkenntnisse", category: "Erkenntnis", translation: "realization / finding" },
+            { level: "C1", word: "Wahrnehmung", article: "die", plural: "die Wahrnehmungen", category: "Kognition", translation: "perception" },
+            { level: "C1", word: "Annahme", article: "die", plural: "die Annahmen", category: "Kognition", translation: "assumption" },
+            { level: "C1", word: "Folgerung", article: "die", plural: "die Folgerungen", category: "Logik", translation: "inference / conclusion" },
+            { level: "C1", word: "Einwand", article: "der", plural: "die Einwände", category: "Diskurs", translation: "objection" },
+            { level: "C1", word: "Auseinandersetzung", article: "die", plural: "die Auseinandersetzungen", category: "Diskurs", translation: "engagement / debate" },
+            { level: "C1", word: "Vereinbarkeit", article: "die", plural: "die Vereinbarkeiten", category: "Alltag & Beruf", translation: "compatibility / balance" },
+            { level: "C1", word: "Eigenständigkeit", article: "die", plural: "die Eigenständigkeiten", category: "Autonomie", translation: "independence / autonomy" },
+            { level: "C1", word: "Selbstbestimmung", article: "die", plural: "die Selbstbestimmungen", category: "Autonomie", translation: "self-determination" },
+            { level: "C1", word: "Verlässlichkeit", article: "die", plural: "die Verlässlichkeiten", category: "Charakter", translation: "reliability" },
+            { level: "C1", word: "Beharrlichkeit", article: "die", plural: "die Beharrlichkeiten", category: "Charakter", translation: "perseverance" },
+            { level: "C1", word: "Maßstab", article: "der", plural: "die Maßstäbe", category: "Bewertung", translation: "benchmark / standard" },
+            { level: "C1", word: "Zuversicht", article: "die", plural: "die Zuversichten", category: "Gefühlswelt", translation: "confidence / optimism" },
+            { level: "C1", word: "Geborgenheit", article: "die", plural: "die Geborgenheiten", category: "Gefühlswelt", translation: "sense of security / warmth" },
+            { level: "C1", word: "Spannung", article: "die", plural: "die Spannungen", category: "Dynamik", translation: "tension / suspense" },
+            { level: "C1", word: "Gleichgewicht", article: "das", plural: "die Gleichgewichte", category: "Dynamik", translation: "balance / equilibrium" },
+            { level: "C1", word: "Übergang", article: "der", plural: "die Übergänge", category: "Übergang", translation: "transition" },
+            { level: "C1", word: "Ursprung", article: "der", plural: "die Ursprünge", category: "Herkunft", translation: "origin" },
+            { level: "C1", word: "Herkunft", article: "die", plural: "die Herkünfte", category: "Herkunft", translation: "origin / background" },
+            { level: "C1", word: "Überlieferung", article: "die", plural: "die Überlieferungen", category: "Kultur & Geschichte", translation: "tradition / lore" },
+            { level: "C1", word: "Vermächtnis", article: "das", plural: "die Vermächtnisse", category: "Kultur & Geschichte", translation: "legacy" },
+            { level: "C1", word: "Gefüge", article: "das", plural: "die Gefüge", category: "Struktur", translation: "structure / fabric" },
+            { level: "C1", word: "Grundlage", article: "die", plural: "die Grundlagen", category: "Struktur", translation: "basis / foundation" },
+            { level: "C1", word: "Rahmenbedingung", article: "die", plural: "die Rahmenbedingungen", category: "Struktur", translation: "framework condition" },
+            { level: "C1", word: "Wirksamkeit", article: "die", plural: "die Wirksamkeiten", category: "Wirkung", translation: "effectiveness" },
+            { level: "C1", word: "Tragweite", article: "die", plural: "die Tragweiten", category: "Wirkung", translation: "scope / far-reaching impact" },
+            { level: "C1", word: "Vorbehalt", article: "der", plural: "die Vorbehalte", category: "Prüfung", translation: "reservation / caveat" },
+            { level: "C1", word: "Gewissheit", article: "die", plural: "die Gewissheiten", category: "Erkenntnis", translation: "certainty" },
+            { level: "C1", word: "Zweck", article: "der", plural: "die Zwecke", category: "Sinn", translation: "purpose" },
+            { level: "C1", word: "Sinngehalt", article: "der", plural: "die Sinngehalte", category: "Sinn", translation: "meaning / semantic content" }
+        ];
+
+        let activeLevel = "Alle";
+        let currentPool = [...allWords];
+        let currentIdx = 0;
+        let score = 0;
+
+        function filterLevel(lvl, clickedBtn) {
+            activeLevel = lvl;
+            currentPool = (lvl === "Alle") ? [...allWords] : allWords.filter(w => w.level === lvl);
+
+            document.querySelectorAll('.level-btn').forEach(btn => {
+                btn.className = "level-btn bg-[#FFFDF9] text-[#5C534E] text-xs font-semibold px-3.5 py-2 rounded-xl border border-[#E6DDD0] hover:bg-[#F4EFE6] transition";
+            });
+            if (clickedBtn) {
+                clickedBtn.className = "level-btn bg-[#3E5A47] text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition shadow-sm";
+            }
+
+            currentIdx = 0;
+            loadWord();
+        }
+
+        function loadWord() {
+            if (currentPool.length === 0) return;
+            const item = currentPool[currentIdx];
+
+            document.getElementById('level-badge').innerText = item.level;
+            document.getElementById('category-label').innerText = item.category;
+            document.getElementById('word-target').innerText = item.word;
+            document.getElementById('word-translation').innerText = item.translation;
+            document.getElementById('feedback-message').innerText = '';
+            document.getElementById('progress-label').innerText = 'Wort ' + (currentIdx + 1) + ' von ' + currentPool.length + ' (' + activeLevel + ')';
+
+            document.getElementById('step-article').classList.remove('hidden');
+            document.getElementById('step-plural').classList.add('hidden');
+        }
+
+        function checkArticle(chosen) {
+            const item = currentPool[currentIdx];
+            const msg = document.getElementById('feedback-message');
+
+            if (chosen === item.article) {
+                msg.className = "min-h-[2rem] font-semibold text-base text-[#3E5A47]";
+                msg.innerText = 'Richtig! (' + item.article + ' ' + item.word + ') – jetzt zum Plural';
+                score += 5;
+                document.getElementById('xp-counter').innerText = score + ' Punkte';
+
+                setTimeout(function() {
+                    msg.innerText = "";
+                    document.getElementById('step-article').classList.add('hidden');
+                    document.getElementById('step-plural').classList.remove('hidden');
+                    setupPluralOptions(item);
+                }, 750);
+            } else {
+                msg.className = "min-h-[2rem] font-semibold text-base text-[#A85244]";
+                msg.innerText = "Noch nicht ganz – probiere es noch einmal!";
+            }
+        }
+
+        function setupPluralOptions(item) {
+            const container = document.getElementById('plural-options');
+            container.innerHTML = '';
+
+            const root = item.word;
+            const correct = item.plural;
+            const candidates = [
+                correct,
+                'die ' + root + 'en',
+                'die ' + root + 'e',
+                'die ' + root + 'er',
+                'die ' + root + 's',
+                'die ' + root
+            ];
+
+            const uniqueOptions = [];
+            for (let i = 0; i < candidates.length; i++) {
+                if (uniqueOptions.indexOf(candidates[i]) === -1) {
+                    uniqueOptions.push(candidates[i]);
+                }
+            }
+
+            const distractors = uniqueOptions.filter(function(opt) { return opt !== correct; });
+            distractors.sort(function() { return Math.random() - 0.5; });
+
+            const finalOptions = [correct, distractors[0], distractors[1]];
+            finalOptions.sort(function() { return Math.random() - 0.5; });
+
+            for (let j = 0; j < finalOptions.length; j++) {
+                const opt = finalOptions[j];
+                const btn = document.createElement('button');
+                btn.className = "plural-btn py-3 px-4 rounded-xl font-semibold text-sm transition-all transform active:scale-95 shadow-sm";
+                btn.innerText = opt;
+                btn.onclick = function() { checkPlural(opt, correct); };
+                container.appendChild(btn);
+            }
+        }
+
+        function checkPlural(chosenPlural, correctPlural) {
+            const msg = document.getElementById('feedback-message');
+
+            if (chosenPlural === correctPlural) {
+                msg.className = "min-h-[2rem] font-semibold text-base text-[#3E5A47]";
+                msg.innerText = 'Wunderbar! Plural stimmt: ' + correctPlural;
+                score += 10;
+                document.getElementById('xp-counter').innerText = score + ' Punkte';
+                setTimeout(function() {
+                    currentIdx = (currentIdx + 1) % currentPool.length;
+                    loadWord();
+                }, 1300);
+            } else {
+                msg.className = "min-h-[2rem] font-semibold text-base text-[#A85244]";
+                msg.innerText = 'Fast – richtig ist: ' + correctPlural;
+                setTimeout(function() {
+                    currentIdx = (currentIdx + 1) % currentPool.length;
+                    loadWord();
+                }, 1500);
+            }
+        }
+
+        loadWord();
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deutsch mit Natalia – Artikel- & Plural-Quiz (A1–C1)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FAF6F0;
+            color: #2C2724;
+        }
+        .serif-title {
+            font-family: 'Lora', Georgia, serif;
+        }
+        .article-btn-der {
+            background-color: #2C5E7A;
+            border: 1px solid #234B61;
+        }
+        .article-btn-der:hover { background-color: #234B61; }
+
+        .article-btn-die {
+            background-color: #A85244;
+            border: 1px solid #8C4236;
+        }
+        .article-btn-die:hover { background-color: #8C4236; }
+
+        .article-btn-das {
+            background-color: #3E5A47;
+            border: 1px solid #314738;
+        }
+        .article-btn-das:hover { background-color: #314738; }
+
+        .plural-btn {
+            background-color: #F4EFE6;
+            color: #2C2724;
+            border: 1px solid #DDD3C5;
+        }
+        .plural-btn:hover {
+            background-color: #EAE2D6;
+            border-color: #C7B9A5;
+        }
+        .cafe-card {
+            background: #FFFDF9;
+            border: 1px solid #E6DDD0;
+            box-shadow: 0 12px 32px -8px rgba(44, 39, 36, 0.08);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
     <!-- Header -->
     <header class="border-b border-[#E6DDD0] bg-[#FFFDF9]/90 backdrop-blur sticky top-0 z-50">
         <div class="max-w-4xl mx-auto px-6 h-20 flex items-center justify-between">
