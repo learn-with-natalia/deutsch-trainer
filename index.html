@@ -63,6 +63,10 @@
                 </div>
             </div>
             <div class="flex items-center gap-3">
+                <button onclick="openPuzzleModal()" class="bg-[#F8F4EC] border border-[#E3D9CA] hover:bg-[#EFE8DC] px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#2C2724] flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-puzzle-piece text-[#3E5A47]"></i>
+                    <span>Puzzle: <span id="puzzle-count">0</span>/6</span>
+                </button>
                 <div class="bg-[#F8F4EC] border border-[#E3D9CA] px-4 py-1.5 rounded-full text-xs font-semibold text-[#3E5A47] flex items-center gap-2">
                     <span class="w-2 h-2 rounded-full bg-[#3E5A47]"></span>
                     <span id="xp-counter">0 Punkte</span>
@@ -83,31 +87,60 @@
         </div>
 
         <div class="cafe-card rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden">
-            <div class="flex items-center justify-center gap-2 mb-3">
-                <span id="level-badge" class="text-xs font-bold bg-[#F8F4EC] text-[#3E5A47] border border-[#E3D9CA] px-3 py-0.5 rounded-full">A1</span>
-                <span id="category-label" class="text-xs font-semibold text-[#8C7F75] uppercase tracking-wider">Kategorie</span>
-            </div>
-
-            <div id="word-target" class="serif-title text-4xl sm:text-5xl font-bold text-[#2C2724] tracking-tight mt-2 mb-2">Tisch</div>
-            <div id="word-translation" class="text-[#7A7068] text-sm font-normal mb-8 italic">table</div>
-
-            <div id="step-article">
-                <div class="text-xs font-semibold text-[#6E655F] mb-3">1. Welcher Artikel passt?</div>
-                <div class="grid grid-cols-3 gap-4 mb-6 max-w-md mx-auto">
-                    <button onclick="checkArticle('der')" class="article-btn-der py-3.5 rounded-2xl font-bold text-lg text-white transition-all transform active:scale-95 shadow-sm">der</button>
-                    <button onclick="checkArticle('die')" class="article-btn-die py-3.5 rounded-2xl font-bold text-lg text-white transition-all transform active:scale-95 shadow-sm">die</button>
-                    <button onclick="checkArticle('das')" class="article-btn-das py-3.5 rounded-2xl font-bold text-lg text-white transition-all transform active:scale-95 shadow-sm">das</button>
+            <!-- Normale Wort-Ansicht -->
+            <div id="quiz-view">
+                <div class="flex items-center justify-center gap-2 mb-3">
+                    <span id="level-badge" class="text-xs font-bold bg-[#F8F4EC] text-[#3E5A47] border border-[#E3D9CA] px-3 py-0.5 rounded-full">A1</span>
+                    <span id="category-label" class="text-xs font-semibold text-[#8C7F75] uppercase tracking-wider">Kategorie</span>
                 </div>
+
+                <div id="word-target" class="serif-title text-4xl sm:text-5xl font-bold text-[#2C2724] tracking-tight mt-2 mb-2">Tisch</div>
+                <div id="word-translation" class="text-[#7A7068] text-sm font-normal mb-8 italic">table</div>
+
+                <div id="step-article">
+                    <div class="text-xs font-semibold text-[#6E655F] mb-3">1. Welcher Artikel passt?</div>
+                    <div class="grid grid-cols-3 gap-4 mb-6 max-w-md mx-auto">
+                        <button onclick="checkArticle('der')" class="article-btn-der py-3.5 rounded-2xl font-bold text-lg text-white transition-all transform active:scale-95 shadow-sm">der</button>
+                        <button onclick="checkArticle('die')" class="article-btn-die py-3.5 rounded-2xl font-bold text-lg text-white transition-all transform active:scale-95 shadow-sm">die</button>
+                        <button onclick="checkArticle('das')" class="article-btn-das py-3.5 rounded-2xl font-bold text-lg text-white transition-all transform active:scale-95 shadow-sm">das</button>
+                    </div>
+                </div>
+
+                <div id="step-plural" class="hidden">
+                    <div class="text-xs font-semibold text-[#3E5A47] mb-3">2. Wie lautet der Plural?</div>
+                    <div id="plural-options" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 max-w-lg mx-auto"></div>
+                </div>
+
+                <div id="feedback-message" class="min-h-[2rem] font-semibold text-base transition-all duration-300"></div>
+
+                <div id="next-btn-wrap" class="hidden mt-5">
+                    <button onclick="handleNextAfterWord()" class="bg-[#3E5A47] hover:bg-[#314738] text-white text-sm font-semibold px-6 py-2.5 rounded-xl transition shadow-sm">
+                        Weiter &rarr;
+                    </button>
+                </div>
+
+                <div id="progress-label" class="text-xs text-[#8C7F75] mt-5">Wort 1 von 200 · Noch 10 Wörter bis zum nächsten Puzzle-Stück</div>
             </div>
 
-            <div id="step-plural" class="hidden">
-                <div class="text-xs font-semibold text-[#3E5A47] mb-3">2. Wie lautet der Plural?</div>
-                <div id="plural-options" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 max-w-lg mx-auto"></div>
-            </div>
+            <!-- Bonus-Ansicht nach jeweils 10 Wörtern -->
+            <div id="bonus-view" class="hidden py-4">
+                <div class="inline-flex items-center gap-2 bg-[#F8F4EC] border border-[#E3D9CA] text-[#3E5A47] text-xs font-bold px-4 py-1.5 rounded-full mb-4">
+                    <i class="fa-solid fa-puzzle-piece"></i>
+                    <span>10 Wörter geschafft!</span>
+                </div>
+                <h2 class="serif-title text-2xl sm:text-3xl font-bold text-[#2C2724] mb-2">Du hast ein Puzzle-Stück gesammelt!</h2>
+                <p id="bonus-piece-text" class="text-sm text-[#5C534E] max-w-md mx-auto mb-6"></p>
 
-            <div id="feedback-message" class="min-h-[2rem] font-semibold text-base transition-all duration-300"></div>
-            <div id="cafe-reward" class="min-h-[1.5rem] text-sm text-[#3E5A47] font-medium mt-1"></div>
-            <div id="progress-label" class="text-xs text-[#8C7F75] mt-4">Wort 1 von 200</div>
+                <div id="puzzle-grid" class="grid grid-cols-3 gap-3 max-w-sm mx-auto mb-7"></div>
+
+                <div class="text-xs text-[#6E655F] mb-6">
+                    Aktueller Score: <strong id="bonus-score" class="text-[#2C2724]">0 Punkte</strong>
+                </div>
+
+                <button onclick="continueAfterBonus()" class="bg-[#3E5A47] hover:bg-[#314738] text-white text-sm font-semibold px-7 py-3 rounded-xl transition shadow-sm">
+                    Nächste 10 Wörter starten &rarr;
+                </button>
+            </div>
         </div>
 
         <div class="mt-6 bg-[#F8F4EC]/80 border border-[#E3D9CA] rounded-2xl px-6 py-4 text-center text-xs text-[#5C534E]">
@@ -123,6 +156,18 @@
             <span class="text-xs bg-[#F8F4EC] text-[#3E5A47] border border-[#E3D9CA] px-4 py-2 rounded-xl whitespace-nowrap font-semibold">Learn with Natalia</span>
         </div>
     </main>
+
+    <!-- Kleines Puzzle-Fenster oben rechts -->
+    <div id="puzzle-modal" class="hidden fixed inset-0 bg-black/30 backdrop-blur-[1px] z-50 flex items-center justify-center p-4">
+        <div class="cafe-card rounded-3xl max-w-sm w-full p-6 text-center">
+            <h3 class="serif-title text-xl font-bold text-[#2C2724] mb-1">Dein Café-Puzzle</h3>
+            <p class="text-xs text-[#6E655F] mb-5">Alle 10 Wörter bekommst du ein neues Stück.</p>
+            <div id="modal-puzzle-grid" class="grid grid-cols-3 gap-2.5 mb-6"></div>
+            <button onclick="closePuzzleModal()" class="bg-[#3E5A47] hover:bg-[#314738] text-white text-xs font-semibold px-5 py-2.5 rounded-xl transition">
+                Zurück zum Quiz
+            </button>
+        </div>
+    </div>
 
     <footer class="border-t border-[#ECE4D8] py-6 text-center text-xs text-[#8C7F75]">
         &copy; Learn with Natalia – Alle Rechte vorbehalten.
@@ -341,9 +386,20 @@
             { level: "C1", word: "Selbstverständnis", article: "das", plural: "die Selbstverständnisse", category: "Identität", translation: "self-conception" }
         ];
 
+        const puzzlePieces = [
+            { icon: "fa-mug-hot", label: "Kaffeetasse" },
+            { icon: "fa-book-open", label: "Notizbuch" },
+            { icon: "fa-croissant", label: "Gebäck" },
+            { icon: "fa-chair", label: "Café-Platz" },
+            { icon: "fa-window-maximize", label: "Fenster" },
+            { icon: "fa-lamp", label: "Tischlampe" }
+        ];
+
         let activeWords = [...allWords];
         let currentIndex = 0;
+        let wordsCompletedInSession = 0;
         let score = 0;
+        let unlockedPieces = 0;
         let currentWord = null;
 
         function shuffleArray(array) {
@@ -400,7 +456,13 @@
 
             activeWords = level === 'Alle' ? [...allWords] : allWords.filter(w => w.level === level);
             currentIndex = 0;
+            showQuizView();
             loadWord();
+        }
+
+        function showQuizView() {
+            document.getElementById('bonus-view').classList.add('hidden');
+            document.getElementById('quiz-view').classList.remove('hidden');
         }
 
         function loadWord() {
@@ -415,8 +477,12 @@
             document.getElementById('step-article').classList.remove('hidden');
             document.getElementById('step-plural').classList.add('hidden');
             document.getElementById('feedback-message').textContent = '';
-            document.getElementById('cafe-reward').textContent = '';
-            document.getElementById('progress-label').textContent = `Wort ${(currentIndex % activeWords.length) + 1} von ${activeWords.length}`;
+            document.getElementById('next-btn-wrap').classList.add('hidden');
+
+            const remainder = wordsCompletedInSession % 10;
+            const untilBonus = 10 - remainder;
+            document.getElementById('progress-label').textContent =
+                `Wort ${(currentIndex % activeWords.length) + 1} von ${activeWords.length} · Noch ${untilBonus} ${untilBonus === 1 ? 'Wort' : 'Wörter'} bis zum Puzzle-Stück`;
         }
 
         function checkArticle(chosen) {
@@ -429,7 +495,7 @@
                 showPluralStep();
             } else {
                 feedback.className = 'min-h-[2rem] font-semibold text-base text-[#A85244]';
-                feedback.textContent = `Nicht ganz – richtig ist „${currentWord.article} ${currentWord.word}“. Weiter zum Plural!`;
+                feedback.textContent = `Nicht ganz. Richtig ist „${currentWord.article} ${currentWord.word}“.`;
                 showPluralStep();
             }
         }
@@ -455,22 +521,78 @@
 
         function checkPlural(chosen) {
             const feedback = document.getElementById('feedback-message');
-            const reward = document.getElementById('cafe-reward');
+            document.querySelectorAll('#plural-options button').forEach(b => b.disabled = true);
 
             if (chosen === currentWord.plural) {
                 score += 15;
                 updateScore();
                 feedback.className = 'min-h-[2rem] font-semibold text-base text-[#3E5A47]';
-                feedback.textContent = `Perfekt! Der Plural lautet „${currentWord.plural}“.`;
-                reward.textContent = 'Ein gemütlicher Schluck Kaffee im Sprach-Café geht auf dich.';
+                feedback.textContent = `Richtig! Der Plural lautet „${currentWord.plural}“.`;
             } else {
                 feedback.className = 'min-h-[2rem] font-semibold text-base text-[#A85244]';
-                feedback.textContent = `Knapp daneben – richtig ist „${currentWord.plural}“.`;
-                reward.textContent = '';
+                feedback.textContent = `Nicht ganz. Der Plural lautet „${currentWord.plural}“.`;
             }
 
+            wordsCompletedInSession++;
             currentIndex++;
-            setTimeout(loadWord, 1800);
+            document.getElementById('next-btn-wrap').classList.remove('hidden');
+        }
+
+        function handleNextAfterWord() {
+            if (wordsCompletedInSession > 0 && wordsCompletedInSession % 10 === 0) {
+                openBonusView();
+            } else {
+                loadWord();
+            }
+        }
+
+        function openBonusView() {
+            const pieceIndex = (unlockedPieces) % puzzlePieces.length;
+            if (unlockedPieces < puzzlePieces.length) {
+                unlockedPieces++;
+            }
+            const currentPiece = puzzlePieces[pieceIndex];
+            document.getElementById('puzzle-count').textContent = unlockedPieces;
+            document.getElementById('bonus-score').textContent = `${score} Punkte`;
+            document.getElementById('bonus-piece-text').textContent =
+                `Du hast das Stück „${currentPiece.label}“ (${unlockedPieces} von 6) für dein Café-Puzzle bekommen.`;
+
+            renderPuzzleGrid('puzzle-grid');
+            document.getElementById('quiz-view').classList.add('hidden');
+            document.getElementById('bonus-view').classList.remove('hidden');
+        }
+
+        function continueAfterBonus() {
+            showQuizView();
+            loadWord();
+        }
+
+        function renderPuzzleGrid(targetId) {
+            const container = document.getElementById(targetId);
+            container.innerHTML = '';
+
+            puzzlePieces.forEach((piece, idx) => {
+                const isUnlocked = idx < unlockedPieces;
+                const tile = document.createElement('div');
+                tile.className = isUnlocked
+                    ? 'rounded-2xl p-3.5 bg-[#F8F4EC] border border-[#3E5A47]/40 text-[#3E5A47] flex flex-col items-center justify-center gap-1'
+                    : 'rounded-2xl p-3.5 bg-[#FCF9F4] border border-dashed border-[#DDD3C5] text-[#B8ADA2] flex flex-col items-center justify-center gap-1';
+
+                tile.innerHTML = `
+                    <i class="fa-solid ${isUnlocked ? piece.icon : 'fa-lock'} text-lg"></i>
+                    <span class="text-[11px] font-semibold">${isUnlocked ? piece.label : 'Stück ' + (idx + 1)}</span>
+                `;
+                container.appendChild(tile);
+            });
+        }
+
+        function openPuzzleModal() {
+            renderPuzzleGrid('modal-puzzle-grid');
+            document.getElementById('puzzle-modal').classList.remove('hidden');
+        }
+
+        function closePuzzleModal() {
+            document.getElementById('puzzle-modal').classList.add('hidden');
         }
 
         function updateScore() {
