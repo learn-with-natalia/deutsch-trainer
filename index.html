@@ -110,7 +110,6 @@
             <div id="progress-label" class="text-xs text-[#8C7F75] mt-4">Wort 1 von 200</div>
         </div>
 
-        <!-- Score-Rückmeldung & Kontakt -->
         <div class="mt-6 bg-[#F8F4EC]/80 border border-[#E3D9CA] rounded-2xl px-6 py-4 text-center text-xs text-[#5C534E]">
             Wie hoch war dein Score oder hast du eine Frage? Schreib mir gern an
             <span class="font-semibold text-[#2C2724]">kontakt [at] natalia-dolisni.de</span> – ich freue mich von dir zu lesen.
@@ -356,6 +355,39 @@
             return copy;
         }
 
+        function buildPluralDistractors(item) {
+            const w = item.word;
+            const stem = w.replace(/(e|en|er|el|in)$/i, '');
+            const umlauted = w
+                .replace(/a/g, 'ä')
+                .replace(/o/g, 'ö')
+                .replace(/u/g, 'ü');
+
+            const candidates = [
+                `die ${w}`,
+                `die ${w}s`,
+                `die ${w}e`,
+                `die ${w}en`,
+                `die ${w}n`,
+                `die ${w}er`,
+                `die ${stem}en`,
+                `die ${stem}e`,
+                `die ${umlauted}e`,
+                `die ${umlauted}er`,
+                `die ${umlauted}n`
+            ];
+
+            const unique = [];
+            for (const cand of candidates) {
+                const clean = cand.replace(/\s+/g, ' ').trim();
+                if (clean !== item.plural && !unique.includes(clean)) {
+                    unique.push(clean);
+                }
+            }
+
+            return shuffleArray(unique).slice(0, 2);
+        }
+
         function filterLevel(level, btnEl) {
             document.querySelectorAll('.level-btn').forEach(btn => {
                 btn.classList.remove('bg-[#3E5A47]', 'text-white', 'shadow-sm');
@@ -367,7 +399,6 @@
             }
 
             activeWords = level === 'Alle' ? [...allWords] : allWords.filter(w => w.level === level);
-            activeWords = shuffleArray(activeWords);
             currentIndex = 0;
             loadWord();
         }
@@ -410,13 +441,9 @@
             pluralStep.classList.remove('hidden');
             optionsContainer.innerHTML = '';
 
-            const otherPlurals = shuffleArray(
-                allWords
-                    .map(w => w.plural)
-                    .filter(p => p !== currentWord.plural)
-            ).slice(0, 2);
+            const distractors = buildPluralDistractors(currentWord);
+            const choices = shuffleArray([currentWord.plural, ...distractors]);
 
-            const choices = shuffleArray([currentWord.plural, ...otherPlurals]);
             choices.forEach(choice => {
                 const btn = document.createElement('button');
                 btn.className = 'plural-btn py-3 px-4 rounded-xl font-semibold text-sm transition';
@@ -450,7 +477,6 @@
             document.getElementById('xp-counter').textContent = `${score} Punkte`;
         }
 
-        activeWords = shuffleArray(activeWords);
         loadWord();
     </script>
 </body>
